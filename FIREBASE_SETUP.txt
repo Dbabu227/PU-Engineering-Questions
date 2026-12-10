@@ -1,17 +1,22 @@
-PAST QUESTION COLLECTION — GOOGLE SIGN-IN
+PAST QUESTION COLLECTION — FIREBASE LOGIN UPDATE
 
-Files updated:
-- index.html loads Firebase Authentication.
-- firebase-auth.js initializes your Firebase project and handles Google sign-in/sign-out.
-- script.js exposes the existing portal startup function to Firebase Authentication.
+This update removes the old demo administrator password and adds:
+- Student sign-in with Google.
+- Separate administrator sign-in with Firebase Email/Password.
+- Admin authorization by checking Firestore admins/{UID} and role == "admin".
 
-Before testing:
-1. In Firebase Console > Authentication > Sign-in method, make sure Google is Enabled.
-2. In Firebase Console > Authentication > Settings > Authorized domains, add dbabu227.github.io.
-3. Upload all files in this folder to the ROOT of your GitHub repository, replacing the old index.html and script.js. Include firebase-auth.js as a new root file. Keep style.css and favicon.png.
-4. Wait for GitHub Pages to redeploy, then open https://dbabu227.github.io/PU-Engineering-Questions/ in a private/incognito window and test Google sign-in.
+Firebase project configuration is in firebase-auth.js. It must match the Web App config in Firebase Project settings.
 
-IMPORTANT SECURITY LIMITATIONS:
-This update gates the student portal UI using Firebase Google Authentication. It does NOT create a secure admin role or backend. The current admin password check is still client-side/demo-only, and app data is still stored in each browser's localStorage. Do not use the admin area for confidential data or rely on this frontend gate to protect private PDFs. A production deployment needs Firebase/Firestore/Storage security rules and server-side admin authorization.
+ADMIN ACCOUNT SETUP
+1. Firebase Authentication must have Google and Email/Password providers enabled.
+2. Create the admin account under Authentication > Users.
+3. In Firestore, create collection: admins
+4. Create a document whose document ID is the exact admin user's Authentication UID.
+5. Add field role (string) = admin. An email field may also be stored for reference.
+6. Firestore rules must permit a signed-in user to read their own admins/{uid} document, while preventing ordinary users from reading admin records.
 
-The Firebase web config is intended to be present in client-side code. Protect your data with Firebase Security Rules; do not treat the API key as an admin secret.
+IMPORTANT SECURITY NOTE
+The browser checks the admin allowlist document before showing the admin interface. Firestore Security Rules remain the actual database security boundary. Do not allow students to write to admin records. Review and publish restrictive rules before using real data.
+
+CURRENT LIMITATION
+This update secures the login gate and removes the demo password. Existing resource, subject, program and notice forms still use browser localStorage; they are NOT yet shared through Firestore. PDF uploads are not yet connected to Firebase Storage. Do not treat local demo content as a live shared database.
