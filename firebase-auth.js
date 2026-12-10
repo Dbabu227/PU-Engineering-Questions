@@ -4,7 +4,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebas
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBR1WL8nb8Wo9-N1Sp4p-Hw0S7Kd10x-Q4",
+  apiKey: "AIzaSyBR1Wl8nb8Wo9-N1Sp4p-Hw0S7Kd1Ox-Q4",
   authDomain: "past-question-collection.firebaseapp.com",
   projectId: "past-question-collection",
   storageBucket: "past-question-collection.firebasestorage.app",
