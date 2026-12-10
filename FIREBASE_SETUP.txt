@@ -1,34 +1,22 @@
-PU ENGINEERING QUESTIONS — GOOGLE + ADMIN PASSWORD SETUP
+PAST QUESTION COLLECTION — FIREBASE LOGIN UPDATE
 
-Files in this folder:
-- index.html, style.css, script.js: website front end
-- firebase-auth.js: Google student sign-in, one-time password linking, and admin verification
-- FIRESTORE_RULES.txt: recommended Firestore security rules
+This update removes the old demo administrator password and adds:
+- Student sign-in with Google.
+- Separate administrator sign-in with Firebase Email/Password.
+- Admin authorization by checking Firestore admins/{UID} and role == "admin".
 
-FIREBASE CHECKS
-1. Firebase Authentication > Sign-in providers: enable Google and Email/Password.
-2. Authentication > Settings > Authorized domains: include dbabu227.github.io.
-3. Keep the existing Google account. Do NOT create a second account with the same email.
-4. Open the website's Administrator login modal.
-5. Enter the same Google email in Admin email.
-6. Enter a new password (at least 6 characters) in Password.
-7. Click “Set up password for my existing Google account”.
-8. In the Google popup, select the exact same Google account/email. Approve the sign-in.
-9. The website links Email/Password to that Google account. Linking preserves the account's existing Firebase UID.
-10. After the success message, click “Sign in as admin” with that email and the new password.
+Firebase project configuration is in firebase-auth.js. It must match the Web App config in Firebase Project settings.
 
-FIRESTORE ADMIN DOCUMENT
-- Collection ID: admins (plural)
-- Document ID: the EXISTING Google account UID shown in Firebase Authentication > Users
-- Field: role | string | admin
-- Optional field: email | string | the same admin email
-Do not create a new UID or a second admins document when linking providers. The UID stays the same.
+ADMIN ACCOUNT SETUP
+1. Firebase Authentication must have Google and Email/Password providers enabled.
+2. Create the admin account under Authentication > Users.
+3. In Firestore, create collection: admins
+4. Create a document whose document ID is the exact admin user's Authentication UID.
+5. Add field role (string) = admin. An email field may also be stored for reference.
+6. Firestore rules must permit a signed-in user to read their own admins/{uid} document, while preventing ordinary users from reading admin records.
 
-If the password linking succeeds but admin verification fails:
-- Check that admins/{existing Google UID} exists.
-- Check that role is a STRING with lowercase value admin.
-- Publish FIRESTORE_RULES.txt or equivalent restrictive rules that allow the signed-in user to GET their own admins/{uid} document.
-- Never share your password.
+IMPORTANT SECURITY NOTE
+The browser checks the admin allowlist document before showing the admin interface. Firestore Security Rules remain the actual database security boundary. Do not allow students to write to admin records. Review and publish restrictive rules before using real data.
 
-SECURITY / FUNCTIONAL LIMITATION
-The current question bank, notices, and PDFs are still stored in browser localStorage by the existing prototype. This update fixes the account-linking and login flow; it does NOT migrate content to shared Firestore or PDFs to Firebase Storage. Those are separate development steps. Do not treat local browser storage as shared production storage.
+CURRENT LIMITATION
+This update secures the login gate and removes the demo password. Existing resource, subject, program and notice forms still use browser localStorage; they are NOT yet shared through Firestore. PDF uploads are not yet connected to Firebase Storage. Do not treat local demo content as a live shared database.
