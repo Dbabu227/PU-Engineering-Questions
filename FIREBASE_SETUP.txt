@@ -1,1 +1,17 @@
+PAST QUESTION COLLECTION — GOOGLE SIGN-IN
 
+Files updated:
+- index.html loads Firebase Authentication.
+- firebase-auth.js initializes your Firebase project and handles Google sign-in/sign-out.
+- script.js exposes the existing portal startup function to Firebase Authentication.
+
+Before testing:
+1. In Firebase Console > Authentication > Sign-in method, make sure Google is Enabled.
+2. In Firebase Console > Authentication > Settings > Authorized domains, add dbabu227.github.io.
+3. Upload all files in this folder to the ROOT of your GitHub repository, replacing the old index.html and script.js. Include firebase-auth.js as a new root file. Keep style.css and favicon.png.
+4. Wait for GitHub Pages to redeploy, then open https://dbabu227.github.io/PU-Engineering-Questions/ in a private/incognito window and test Google sign-in.
+
+IMPORTANT SECURITY LIMITATIONS:
+This update gates the student portal UI using Firebase Google Authentication. It does NOT create a secure admin role or backend. The current admin password check is still client-side/demo-only, and app data is still stored in each browser's localStorage. Do not use the admin area for confidential data or rely on this frontend gate to protect private PDFs. A production deployment needs Firebase/Firestore/Storage security rules and server-side admin authorization.
+
+The Firebase web config is intended to be present in client-side code. Protect your data with Firebase Security Rules; do not treat the API key as an admin secret.
